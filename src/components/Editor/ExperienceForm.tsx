@@ -98,10 +98,15 @@ function ExperienceForm() {
 
             <FormField label={t('description')}>
               <Textarea
-                value={exp.description || ''}
-                onChange={(e) => handleDescriptionChange(exp.id, e.target.value)}
+                value={exp.achievements ? exp.achievements.join('\n') : ''}
+                onChange={(e) => {
+                  const lines = e.target.value.split('\n');
+                  updateExperience(exp.id, {
+                    achievements: lines.filter((line) => line.trim() !== ''),
+                  });
+                }}
                 placeholder={t('experiencePlaceholder')}
-                rows={5}
+                rows={6}
               />
             </FormField>
 
