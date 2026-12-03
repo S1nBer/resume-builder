@@ -12,14 +12,6 @@ function ExperienceForm() {
   const removeExperience = useResumeStore((state) => state.removeExperience);
   const { t } = useTranslation();
 
-  const handleDescriptionChange = (id: string, value: string) => {
-    const lines = value.split('\n');
-    updateExperience(id, {
-      description: value,
-      achievements: lines.filter((line) => line.trim() !== ''),
-    });
-  };
-
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
@@ -98,15 +90,10 @@ function ExperienceForm() {
 
             <FormField label={t('description')}>
               <Textarea
-                value={exp.achievements ? exp.achievements.join('\n') : ''}
-                onChange={(e) => {
-                  const lines = e.target.value.split('\n');
-                  updateExperience(exp.id, {
-                    achievements: lines.filter((line) => line.trim() !== ''),
-                  });
-                }}
+                value={exp.description || ''}
+                onChange={(e) => updateExperience(exp.id, { description: e.target.value })}
                 placeholder={t('experiencePlaceholder')}
-                rows={6}
+                rows={8}
               />
             </FormField>
 

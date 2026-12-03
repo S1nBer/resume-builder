@@ -69,12 +69,10 @@ function ModernTemplate({ resume }: ModernTemplateProps) {
                       {exp.location && `, ${exp.location}`}
                     </p>
 
-                    {exp.achievements && exp.achievements.length > 0 && (
-                      <ul className="mt-2 list-disc list-inside text-sm text-gray-700 space-y-1">
-                        {exp.achievements.map((ach, i) => (
-                          <li key={i}>{ach}</li>
-                        ))}
-                      </ul>
+                    {exp.description && (
+                      <div className="mt-2 text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">
+                        {exp.description}
+                      </div>
                     )}
 
                     {exp.techStack && (

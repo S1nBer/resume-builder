@@ -148,38 +148,21 @@ function PersonalInfoForm() {
 
         // Опыт работы
         if (aiData.experience && Array.isArray(aiData.experience)) {
-          console.log('RAW EXPERIENCE:', JSON.stringify(aiData.experience[0], null, 2));
           useResumeStore.setState((state) => ({
             resume: {
               ...state.resume,
-              experience: aiData.experience!.map((exp) => {
-                // Приводим описание к массиву строк в любом случае
-                let achArray: string[] = [];
-
-                if (exp.description) {
-                  if (Array.isArray(exp.description)) {
-                    achArray = exp.description;
-                  } else {
-                    // Если это строка (как на скриншоте ROOWIX), разбиваем её по переносам строк
-                    achArray = String(exp.description)
-                      .split('\n')
-                      .filter((line) => line.trim() !== '');
-                  }
-                }
-
-                return {
-                  id: generateId(),
-                  company: exp.company || '',
-                  position: exp.position || '',
-                  location: '', // ИИ редко возвращает город для каждой работы
-                  startDate: exp.startDate || '',
-                  endDate: exp.endDate || '',
-                  current: false,
-                  description: '', // Очищаем, чтобы не дублировать
-                  achievements: achArray, // Сюда падает весь текст
-                  techStack: exp.techStack || '',
-                };
-              }),
+              experience: aiData.experience!.map((exp) => ({
+                id: generateId(),
+                company: exp.company || '',
+                position: exp.position || '',
+                location: '',
+                startDate: exp.startDate || '',
+                endDate: exp.endDate || '',
+                current: false,
+                description: typeof exp.description === 'string' ? exp.description : '',
+                achievements: [],
+                techStack: exp.techStack || '',
+              })),
             },
           }));
         }
